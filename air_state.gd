@@ -8,7 +8,7 @@ class_name AirState
 func enter() -> void:
 	# player.sprite_manager.frames_per_second = fps
 	entity.sprite_manager.play_frames(frame_numbers)
-	entity.invulnerable_component.set_invulnerable(true, invulnerability_duration)
+	# entity.invulnerable_component.set_invulnerable(true, invulnerability_duration)
 
 
 # func exit() -> void:
@@ -58,5 +58,3 @@ func check_state() -> void:
 		entity.combo_parent_state.set_direction(entity.facing_direction)
 		entity.state_machine.set_state(entity.combo_parent_state)
 		return
-
-

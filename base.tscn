@@ -3,17 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://cxgyht2uqi85w" path="res://tile.png" id="1_ohhpf"]
 [ext_resource type="Texture2D" uid="uid://cako8772lhecx" path="res://guy-Sheet 1.png" id="1_rpg24"]
 [ext_resource type="Script" uid="uid://c12ry4tpx3rsm" path="res://simple.gd" id="2_3vi8l"]
-[ext_resource type="Script" uid="uid://d4kumj5wphpp" path="res://sprite_manager.gd" id="3_8rhti"]
+[ext_resource type="Script" uid="uid://b8xn3nasyiybv" path="res://sprite_manager.gd" id="3_8rhti"]
 [ext_resource type="Texture2D" uid="uid://bekhgxb01th5f" path="res://circle.png" id="5_21bcp"]
-[ext_resource type="Script" uid="uid://dg64agt1lh2a8" path="res://state_machine.gd" id="5_42dj3"]
+[ext_resource type="Script" uid="uid://b37b2h3n0b0kw" path="res://state_machine.gd" id="5_42dj3"]
 [ext_resource type="Script" uid="uid://t8prtfnf4w7c" path="res://simple_circle.gd" id="5_tpea4"]
 [ext_resource type="Script" uid="uid://c5lffweootjxw" path="res://walk_state.gd" id="6_56f15"]
 [ext_resource type="Script" uid="uid://bh3iqs5gdi67a" path="res://idle_state.gd" id="7_cho24"]
-[ext_resource type="Script" uid="uid://cn3n5jlx0acgd" path="res://hurt_state.gd" id="8_dlkme"]
-[ext_resource type="Script" uid="uid://caadg6div8m4i" path="res://attack_swing.gd" id="9_4a7sh"]
-[ext_resource type="Script" uid="uid://b4t5hdaxqw7d" path="res://hurtbox.gd" id="9_im64q"]
-[ext_resource type="Script" uid="uid://bo06uaw4p5klq" path="res://combo_parent_state.gd" id="9_sgv64"]
-[ext_resource type="Script" uid="uid://c4kaks2jjb6un" path="res://attack_state.gd" id="10_gaoim"]
+[ext_resource type="Script" uid="uid://dashdxelw8gov" path="res://hurt_state.gd" id="8_dlkme"]
+[ext_resource type="Script" uid="uid://cp7wbunqs74q1" path="res://attack_swing.gd" id="9_4a7sh"]
+[ext_resource type="Script" uid="uid://cksuw4wkrbjhc" path="res://hurtbox.gd" id="9_im64q"]
+[ext_resource type="Script" uid="uid://crwqdtwmo146o" path="res://combo_parent_state.gd" id="9_sgv64"]
+[ext_resource type="Script" uid="uid://dy4axpj7871ia" path="res://attack_state.gd" id="10_gaoim"]
 [ext_resource type="Script" uid="uid://sqajmwctfb05" path="res://core_components.gd" id="10_k3d1t"]
 [ext_resource type="Texture2D" uid="uid://crjrw08sf6ta5" path="res://attack-Sheet.png" id="12_yc71e"]
 [ext_resource type="Script" uid="uid://dk4n645owpngi" path="res://hitbox.gd" id="12_ytyno"]
@@ -22,16 +22,18 @@
 [ext_resource type="Script" uid="uid://coyo8jiog0p7x" path="res://dash_state.gd" id="14_mh4ky"]
 [ext_resource type="Script" uid="uid://b4knadkhl40uk" path="res://InvulnerableComponent.gd" id="15_v7taj"]
 [ext_resource type="Material" uid="uid://iox8q6dxfm7p" path="res://sprite_material.tres" id="16_1uwki"]
-[ext_resource type="Script" uid="uid://y5wkq7ycra2l" path="res://knockback_component.gd" id="16_50rgw"]
+[ext_resource type="Script" uid="uid://bivgvccl5sjdj" path="res://knockback_component.gd" id="16_50rgw"]
 [ext_resource type="Script" uid="uid://cv1ooydccgfs8" path="res://hp_display.gd" id="16_n73o2"]
-[ext_resource type="Script" uid="uid://dp82kswd3sujv" path="res://circle_idle_state.gd" id="18_jym3p"]
-[ext_resource type="Script" uid="uid://go4n88db7pqj" path="res://material_controller.gd" id="22_wudxj"]
+[ext_resource type="Script" uid="uid://blba0r6ubmnpu" path="res://circle_idle_state.gd" id="18_jym3p"]
+[ext_resource type="Script" uid="uid://mooxr50lfhnw" path="res://material_controller.gd" id="22_wudxj"]
 [ext_resource type="Script" uid="uid://csdnsulohepb4" path="res://juice_component.gd" id="23_2bbbl"]
-[ext_resource type="Script" uid="uid://ductolci4ili2" path="res://circle_bounce_state.gd" id="24_2btif"]
-[ext_resource type="Script" uid="uid://c763kr4acwken" path="res://circle_pursuit_state.gd" id="24_n0uqe"]
+[ext_resource type="Script" uid="uid://bpg6oeqnq1fq" path="res://circle_bounce_state.gd" id="24_2btif"]
+[ext_resource type="Script" uid="uid://bph3wex5y1jym" path="res://circle_pursuit_state.gd" id="24_n0uqe"]
 [ext_resource type="PackedScene" uid="uid://bt2plg27jyhkq" path="res://pickup.tscn" id="29_x13uo"]
 [ext_resource type="Script" uid="uid://dnummkyef4bj3" path="res://pickup_spawner.gd" id="30_3vupj"]
 [ext_resource type="Script" uid="uid://cfesfngfuyobe" path="res://mover.gd" id="32_d5d72"]
+[ext_resource type="Texture2D" uid="uid://by2afkva4ify7" path="res://white_circle.png" id="33_18b1w"]
+[ext_resource type="Script" uid="uid://db84ydotdwltj" path="res://lazer.gd" id="34_aggb6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1ibt"]
 size = Vector2(637, 18)
@@ -75,9 +77,67 @@ point_count = 2
 [sub_resource type="CircleShape2D" id="CircleShape2D_v7taj"]
 radius = 3.1622777
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_d5d72"]
+[sub_resource type="Curve" id="Curve_aggb6"]
+_data = [Vector2(0.012738861, 0.9813084), 0.0, -1.1718469, 0, 0, Vector2(1, 0), -0.59688646, 0.0, 0, 0]
+point_count = 2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5d72"]
+[sub_resource type="CurveTexture" id="CurveTexture_18b1w"]
+curve = SubResource("Curve_aggb6")
+
+[sub_resource type="Curve" id="Curve_18b1w"]
+_data = [Vector2(0.006369427, 1), 0.0, -0.095692545, 0, 0, Vector2(1, 0.014018655), -2.5983257, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aggb6"]
+curve = SubResource("Curve_18b1w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aggb6"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 40.0
+inherit_velocity_ratio = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_curve = SubResource("CurveTexture_aggb6")
+color = Color(0.3647059, 0.60784316, 0.41568628, 1)
+alpha_curve = SubResource("CurveTexture_18b1w")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvlxr"]
+radius = 7.0
+
+[sub_resource type="Curve" id="Curve_f7hpq"]
+_data = [Vector2(0, 0.9883178), 0.0, 0.0, 0, 0, Vector2(0.9532909, 0.011682153), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0xwag"]
+curve = SubResource("Curve_f7hpq")
+
+[sub_resource type="Curve" id="Curve_0xwag"]
+_limits = [0.0, 20.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 0.17289716), 67.61389, 67.61389, 0, 0, Vector2(0.9830149, 19.766356), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_uvlxr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_kaldw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_18b1w"]
+curve_x = SubResource("Curve_0xwag")
+curve_y = SubResource("Curve_uvlxr")
+curve_z = SubResource("Curve_kaldw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f7hpq"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_18b1w")
+alpha_curve = SubResource("CurveTexture_0xwag")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18b1w"]
+size = Vector2(324, 14)
 
 [node name="Node2D" type="Node2D" unique_id=1168591918]
 
@@ -268,7 +328,7 @@ frames_per_second = 12.0
 [node name="KnockbackComponent" type="Node2D" parent="Node2D/CoreComponents" unique_id=1486543366]
 script = ExtResource("16_50rgw")
 knockback_mult = 400.0
-knockback_dampening = 40.0
+knockback_dampening = 5.0
 
 [node name="MaterialController" type="Node2D" parent="Node2D/CoreComponents" unique_id=1568064962]
 script = ExtResource("22_wudxj")
@@ -304,7 +364,7 @@ hp_display = NodePath("../../../UI/VBoxContainer/MarginContainer/ProgressBar")
 [node name="KnockbackComponent" type="Node2D" parent="Circle/CoreComponents" unique_id=507943960]
 script = ExtResource("16_50rgw")
 knockback_mult = 1000.0
-knockback_dampening = 50.0
+knockback_dampening = 40.0
 is_knockbackable = false
 
 [node name="MaterialController" type="Node2D" parent="Circle/CoreComponents" unique_id=658315150]
@@ -416,10 +476,14 @@ position = Vector2(210, 101)
 [node name="Mover" type="Node2D" parent="MovingHurtbox" unique_id=1480156143]
 script = ExtResource("32_d5d72")
 
-[node name="SpriteManager" type="Sprite2D" parent="MovingHurtbox" unique_id=1333547839]
+[node name="Node2D" type="Node2D" parent="MovingHurtbox" unique_id=868027554]
 scale = Vector2(0.05, 0.05)
-texture = SubResource("NoiseTexture2D_d5d72")
-script = ExtResource("3_8rhti")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="MovingHurtbox/Node2D" unique_id=1685611185]
+amount = 15
+texture = ExtResource("33_18b1w")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_aggb6")
 
 [node name="HitBox" type="Area2D" parent="MovingHurtbox" unique_id=761415727 node_paths=PackedStringArray("owner_entity")]
 script = ExtResource("12_ytyno")
@@ -427,4 +491,27 @@ owner_entity = NodePath("..")
 start_active = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MovingHurtbox/HitBox" unique_id=738277909]
-shape = SubResource("RectangleShape2D_d5d72")
+shape = SubResource("CircleShape2D_uvlxr")
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=59387117 node_paths=PackedStringArray("particle", "hitbox")]
+position = Vector2(236, 78)
+script = ExtResource("34_aggb6")
+particle = NodePath("GPUParticles2D")
+hitbox = NodePath("HitBox")
+debug_fire_key = 53
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Node2D2" unique_id=1094302344]
+emitting = false
+amount = 1
+texture = ExtResource("1_ohhpf")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_f7hpq")
+
+[node name="HitBox" type="Area2D" parent="Node2D2" unique_id=55059299 node_paths=PackedStringArray("owner_entity")]
+script = ExtResource("12_ytyno")
+owner_entity = NodePath("../../MovingHurtbox")
+start_active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/HitBox" unique_id=1551569730]
+position = Vector2(4, -1)
+shape = SubResource("RectangleShape2D_18b1w")
