@@ -38,7 +38,7 @@ func resolve() -> void:
 	var hit_direction : Vector2 = (hurtbox.get_owner_entity().global_position - hitbox.get_owner_entity().global_position).normalized()
 	hit_direction = Vector2.RIGHT if hit_direction.x > 0 else Vector2.LEFT
 	print(hit_direction)
-	hurtbox.get_owner_entity().knockback_component.receive_knockback(hit_direction, 1.0)
+	hurtbox.get_owner_entity().receive_knockback(hit_direction, 1.0)
 	hurtbox.get_owner_entity().take_damage(damage)
 	hurtbox.get_owner_entity().enter_hurt_state()
 

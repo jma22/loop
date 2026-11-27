@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://xv5qjuw6lrqn"]
+
+[ext_resource type="Script" uid="uid://cfesfngfuyobe" path="res://mover.gd" id="1_l3m0p"]
+[ext_resource type="Script" uid="uid://36ve7dyb84dj" path="res://floor_spike.gd" id="1_rcfj0"]
+[ext_resource type="Texture2D" uid="uid://x0f6055rhok1" path="res://floor_spike.png" id="2_rcfj0"]
+[ext_resource type="Script" uid="uid://b8xn3nasyiybv" path="res://sprite_manager.gd" id="3_xy1ai"]
+[ext_resource type="Script" uid="uid://dk4n645owpngi" path="res://hitbox.gd" id="4_ok37c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvlxr"]
+radius = 7.0
+
+[node name="FloorSpike" type="Node2D" unique_id=1916676710 node_paths=PackedStringArray("sprite_manager")]
+script = ExtResource("1_rcfj0")
+sprite_manager = NodePath("Node2D/SpriteManager")
+
+[node name="Mover" type="Node2D" parent="." unique_id=166270153]
+script = ExtResource("1_l3m0p")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=849906080]
+
+[node name="SpriteManager" type="Sprite2D" parent="Node2D" unique_id=522355551]
+texture = ExtResource("2_rcfj0")
+hframes = 5
+script = ExtResource("3_xy1ai")
+frames_per_second = 10.0
+frame_numbers = Array[int]([0, 1, 2, 3])
+metadata/_custom_type_script = "uid://b8xn3nasyiybv"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1300116832 node_paths=PackedStringArray("owner_entity")]
+script = ExtResource("4_ok37c")
+owner_entity = NodePath("..")
+start_active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=93682348]
+shape = SubResource("CircleShape2D_uvlxr")

@@ -28,7 +28,7 @@ var gravity_enabled : bool = true
 var air_dash_available : bool = true
 @export var gravity : float = 900.0
 @export var max_fall_speed : float = 400.0
-@export var jump_velocity : float = -290.0
+@export var jump_velocity : float = -240.0
 
 
 
@@ -94,6 +94,10 @@ func _physics_process(delta: float) -> void:
 		move_velocity.y = 0
 		air_dash_available = true
 
+
+func receive_knockback(hit_direction, knockback_strength):
+	move_velocity = Vector2.ZERO
+	knockback_component.receive_knockback(hit_direction, knockback_strength)
 
 func take_damage(damage: int) -> void:
 	health_component.take_damage(damage)

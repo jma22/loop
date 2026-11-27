@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://gc2548tgmi1u"]
+
+[ext_resource type="Script" uid="uid://db84ydotdwltj" path="res://lazer.gd" id="1_bmyc4"]
+[ext_resource type="Texture2D" uid="uid://cxgyht2uqi85w" path="res://tile.png" id="2_iwk8w"]
+[ext_resource type="Script" uid="uid://dk4n645owpngi" path="res://hitbox.gd" id="3_atp7i"]
+[ext_resource type="Texture2D" uid="uid://daxb6rq7yrkcc" path="res://gate-Sheet.png" id="4_shive"]
+[ext_resource type="Script" uid="uid://b8xn3nasyiybv" path="res://sprite_manager.gd" id="5_mspqg"]
+[ext_resource type="Texture2D" uid="uid://06phjwoc72no" path="res://lazer-Sheet.png" id="6_t0sfs"]
+
+[sub_resource type="Curve" id="Curve_f7hpq"]
+_data = [Vector2(0, 0.9883178), 0.0, 0.0, 0, 0, Vector2(0.9532909, 0.011682153), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0xwag"]
+curve = SubResource("Curve_f7hpq")
+
+[sub_resource type="Curve" id="Curve_0xwag"]
+_limits = [0.0, 20.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 0.17289716), 67.61389, 67.61389, 0, 0, Vector2(0.9830149, 19.766356), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_uvlxr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_kaldw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_18b1w"]
+curve_x = SubResource("Curve_0xwag")
+curve_y = SubResource("Curve_uvlxr")
+curve_z = SubResource("Curve_kaldw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f7hpq"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveXYZTexture_18b1w")
+alpha_curve = SubResource("CurveTexture_0xwag")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18b1w"]
+size = Vector2(324, 14)
+
+[node name="lazer" type="Node2D" unique_id=1612613263 node_paths=PackedStringArray("gate", "lazer", "hitbox")]
+script = ExtResource("1_bmyc4")
+gate = NodePath("SpriteManager")
+lazer = NodePath("SpriteManager2")
+hitbox = NodePath("HitBox")
+debug_fire_key = 53
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1889547719]
+emitting = false
+amount = 1
+texture = ExtResource("2_iwk8w")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_f7hpq")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1749840624 node_paths=PackedStringArray("owner_entity")]
+script = ExtResource("3_atp7i")
+owner_entity = NodePath("..")
+start_active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=407795779]
+position = Vector2(4, -1)
+shape = SubResource("RectangleShape2D_18b1w")
+
+[node name="SpriteManager" type="Sprite2D" parent="." unique_id=1901583250]
+texture = ExtResource("4_shive")
+hframes = 11
+script = ExtResource("5_mspqg")
+frames_per_second = 12.0
+metadata/_custom_type_script = "uid://b8xn3nasyiybv"
+
+[node name="SpriteManager2" type="Sprite2D" parent="." unique_id=881247636]
+position = Vector2(0, -1)
+scale = Vector2(10, 1)
+texture = ExtResource("6_t0sfs")
+hframes = 11
+script = ExtResource("5_mspqg")
+frames_per_second = 12.0
+metadata/_custom_type_script = "uid://b8xn3nasyiybv"
