@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Globals="*uid://dxq56j6xrslm2"
+Hitstop="*res://hitstop.gd"
+ScreenShake="*res://screen_shake.gd"
 
 [display]
 
