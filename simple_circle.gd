@@ -50,6 +50,7 @@ func _process(_delta: float) -> void:
 	state_machine.current_state.check_state()
 	state_machine.current_state.deep_run(_delta)
 	if state_machine.current_state.is_complete:
+		# state_machine.set_state(circle_idle_state)
 		if state_machine.current_state is CircleStompState:
 			if randf() < 0.5:
 				state_machine.set_state(circle_stomp_state, true)

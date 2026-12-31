@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://7whopgshie5r"]
+
+[ext_resource type="Script" uid="uid://cnoycbseaxojy" path="res://hitfx.gd" id="1_2gfk0"]
+[ext_resource type="Texture2D" uid="uid://bdckea4qyrr25" path="res://hit_fx-Sheet.png" id="1_67god"]
+[ext_resource type="Script" uid="uid://b8xn3nasyiybv" path="res://sprite_manager.gd" id="2_2gfk0"]
+
+[node name="hitfx" type="Node2D" unique_id=1226013493]
+script = ExtResource("1_2gfk0")
+
+[node name="SpriteManager" type="Sprite2D" parent="." unique_id=1930495536]
+texture = ExtResource("1_67god")
+hframes = 4
+script = ExtResource("2_2gfk0")
+frames_per_second = 10.0
+metadata/_custom_type_script = "uid://b8xn3nasyiybv"

@@ -39,6 +39,7 @@ func fixed_run(_delta: float) -> void:
 
 func run(_delta: float) -> void:
 	if entity.sprite_manager.frame == spawn_frame and not spawned:
+		ScreenShake.shake(4.0, 0.15, Vector2.DOWN)
 		var spike = floor_spike_scene.instantiate()
 		Globals.projectile_manager.register_projectile(spike)
 		spike.global_position = entity.global_position
