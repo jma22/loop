@@ -29,6 +29,10 @@ func resolve() -> void:
 	if knockback_right:
 		particle_instance.scale.x = -1
 	particle_instance.get_child(0).restart()
+
+	## screen flash when player hits enemy
+	if hitbox.get_owner_entity().is_in_group("player"):
+		_hit_flash(midpoint)
 	
 	## check if has knockback component
 	if hitbox.get_owner_entity().has_node("knockback_component"):
@@ -44,6 +48,13 @@ func resolve() -> void:
 
 	await particle_instance.get_child(0).finished
 	particle_instance.queue_free()
+
+
+## Flashes the horizontal line at the screen height of world_pos.
+func _hit_flash(world_pos: Vector2) -> void:
+	var viewport := hitbox.get_viewport()
+	var screen_pos : Vector2 = viewport.get_canvas_transform() * world_pos
+	Globals.hit_flash(screen_pos.y / viewport.get_visible_rect().size.y)
 	
 
 	
